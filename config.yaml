@@ -1,0 +1,55 @@
+# RLM Configuration
+# Optional settings for customizing RLM behavior
+
+# LM Studio API settings
+lm_studio:
+  base_url: "http://localhost:1234/v1"
+
+# Model configuration
+models:
+  # Root model for orchestration and code generation
+  # Use "local-model" to use whatever model is currently loaded in LM Studio
+  root: "local-model"
+
+  # Sub-model for chunk processing
+  # Can be same as root if using one model, or different if you load multiple
+  sub: "local-model"
+
+  # Recommended models for LM Studio:
+  # Code-focused (best for RLM):
+  #   - Qwen2.5-Coder (7B, 14B, 32B variants)
+  #   - DeepSeek-Coder (6.7B, 33B variants)
+  #   - CodeLlama (7B, 13B, 34B variants)
+  #
+  # General purpose (also work well):
+  #   - Llama 3.1 (8B, 70B variants)
+  #   - Mistral (7B variants)
+  #   - Phi-3 (mini, small, medium)
+  #
+  # RAM Requirements:
+  #   8GB:  3B-7B models (Q4 quantization)
+  #   16GB: 7B-13B models (Q4/Q5 quantization)
+  #   32GB: 13B-33B models (Q4/Q5 quantization)
+
+# Execution settings
+execution:
+  # Maximum number of exploration iterations
+  max_iterations: 10
+
+  # Verbose output (true/false)
+  verbose: true
+
+  # Maximum tokens for root model
+  max_tokens_root: 2048
+
+  # Maximum tokens for sub-model
+  max_tokens_sub: 500
+
+  # Temperature for generation (0.0-1.0)
+  # Lower = more deterministic, Higher = more creative
+  temperature: 0.7
+
+# Sandbox settings
+sandbox:
+  # Maximum context chunk size for sub-LLM calls
+  max_chunk_size: 4000
